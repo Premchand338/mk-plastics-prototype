@@ -54,7 +54,7 @@ const USERS={owner:['9800000001','1111','Owner'],vinod:['9800000020','3320','Vin
    run:async()=>{await login('vinod');await tap(/Shift Shuru/);await tap(/Entry Daalo/);await p.fill('#f-in','52');await p.fill('#f-out','50');await tap('1st');await p.click('form[data-f=entry] button[type=submit]');await wait(200);await p.click('#modal-root [data-a=close]').catch(()=>{});await wait()},
    check:()=>S_(()=>[S.entries[0].wgrade,/Target pura/.test(document.getElementById('app').textContent),!!document.querySelector('#app [data-a=taskStop]')].join()),ok:v=>v==='1st,true,false'});
   await logout();
-  await T('TC1',{who:'Owner',do:'Owner login → <b>Approval</b> → <b>Approve</b>. Phir menu <b>Waste</b>.',see:'Moulded 50 kg. Waste: <b>Semi · 1st · 2.000 kg</b>.',
+  await T('TC1',{who:'Owner',do:'<b>Logout</b> → owner login → <b>Approval</b> → <b>Approve</b>. Phir menu <b>Waste</b>.',see:'Moulded 50 kg. Waste: <b>Semi · 1st · 2.000 kg</b>.',
    run:async()=>{await login('owner');await nav('Approval');await tap('Approve');await nav('Waste')},check:()=>S_(()=>qty('PLAIN:P','3MM|Round|Semi|SR','kg')+' '+wbal14('Semi','1st')),ok:v=>v==='50 2'});
   /* ---------- TC2 Karigar: spec, dhaga, grade, cut ---------- */
   await T('TC2',{who:'Owner',do:'Menu <b>Stock</b> → tab <b>Dhaga</b> → <b>Dhaga aaya</b> → <b>1×2</b> · <b>10</b> kg → <b>Stock mein jodo</b>.',see:'1×2: 10.000 kg.',
@@ -75,11 +75,11 @@ const USERS={owner:['9800000001','1111','Owner'],vinod:['9800000020','3320','Vin
    run:async()=>{await p.locator('#modal-root [data-a=orderTask]:visible').first().click();await wait(200);await tap('Task do')},check:()=>S_(()=>{const t=S.tasks.find(x=>x.kind==='coat');return t.pk+' '+t.target+' '+t.machine}),ok:v=>v==='10 100 P1'});
   await logout();
   /* ---------- TC4 Daily entry + final approval ---------- */
-  await T('TC4',{who:'Salman',do:'<b>← Doosra number</b> → <b>9800000022</b> / <b>3322</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b> → Frames use hue <b>105</b> · Packet <b>10</b> · Maal ka grade <b>1st</b> → <b>Save karo</b>.',see:'Hisaab: reject <b>25 bunch</b>. "Mere task": <b>Target pura</b>.',
+  await T('TC4',{who:'Salman',do:'<b>Logout</b> → <b>← Doosra number</b> → <b>9800000022</b> / <b>3322</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b> → Frames use hue <b>105</b> · Packet <b>10</b> · Maal ka grade <b>1st</b> → <b>Save karo</b>.',see:'Hisaab: reject <b>25 bunch</b>. "Mere task": <b>Target pura</b>.',
    run:async()=>{await login('salman');await tap(/Shift Shuru/);await tap(/Entry Daalo/);await p.fill('#f-in','105');await p.fill('#f-pk','10');await p.click('label:has(input[name=cgrade][value="1st"])');await wait(150);const r=await text('#rjx');await p.click('form[data-f=entry] button[type=submit]');await wait(200);await p.click('#modal-root [data-a=close]').catch(()=>{});await wait();if(!/25 bunch/.test(r))throw new Error('reject: '+r.slice(0,80))},
    check:()=>S_(()=>{const e=S.entries[S.entries.length-1];return [e.qgrade,e.reject,/Target pura/.test(document.getElementById('app').textContent)].join()}),ok:v=>v==='1st,25,true'});
   await logout();
-  await T('TC4',{who:'Owner',do:'Owner login → menu <b>Coating</b> → tab <b>Final approval</b> → Grade <b>1st</b> dikhe → <b>Approve</b>.',see:'Stock: Rani Gulabi <b>500 bunch</b>. Waste: Coating reject 25 bunch.',
+  await T('TC4',{who:'Owner',do:'<b>Logout</b> → owner login → menu <b>Coating</b> → tab <b>Final approval</b> → Grade <b>1st</b> dikhe → <b>Approve</b>.',see:'Stock: Rani Gulabi <b>500 bunch</b>. Waste: Coating reject 25 bunch.',
    run:async()=>{await login('owner');await nav('Coating');await tap(/^\s*Final approval/);const g=await S_(()=>(document.querySelector('#app select[data-qge]')||{}).value);if(g!=='1st')throw new Error('grade '+g);await tap('Approve')},
    check:()=>S_(()=>{const e=S.entries[S.entries.length-1];return qty('FIN:P',e.product,'bunch')+' '+S.coatRej[0].bunch}),ok:v=>v==='500 25'});
   /* ---------- TC5 Dispatch + bill + waste use ---------- */

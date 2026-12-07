@@ -1,5 +1,5 @@
 {
- "ts": 1796625465749,
+ "ts": 1796625498108,
  "steps": [
   {
    "n": 1,
@@ -40,7 +40,7 @@
   {
    "n": 5,
    "who": "TC1 · Owner",
-   "do": "Owner login → <b>Approval</b> → <b>Approve</b>. Phir menu <b>Waste</b>.",
+   "do": "<b>Logout</b> → owner login → <b>Approval</b> → <b>Approve</b>. Phir menu <b>Waste</b>.",
    "see": "Moulded 50 kg. Waste: <b>Semi · 1st · 2.000 kg</b>.",
    "actual": "50 2",
    "pass": true,
@@ -103,7 +103,7 @@
   {
    "n": 12,
    "who": "TC4 · Salman",
-   "do": "<b>← Doosra number</b> → <b>9800000022</b> / <b>3322</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b> → Frames use hue <b>105</b> · Packet <b>10</b> · Maal ka grade <b>1st</b> → <b>Save karo</b>.",
+   "do": "<b>Logout</b> → <b>← Doosra number</b> → <b>9800000022</b> / <b>3322</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b> → Frames use hue <b>105</b> · Packet <b>10</b> · Maal ka grade <b>1st</b> → <b>Save karo</b>.",
    "see": "Hisaab: reject <b>25 bunch</b>. \"Mere task\": <b>Target pura</b>.",
    "actual": "1st,25,true",
    "pass": true,
@@ -112,7 +112,7 @@
   {
    "n": 13,
    "who": "TC4 · Owner",
-   "do": "Owner login → menu <b>Coating</b> → tab <b>Final approval</b> → Grade <b>1st</b> dikhe → <b>Approve</b>.",
+   "do": "<b>Logout</b> → owner login → menu <b>Coating</b> → tab <b>Final approval</b> → Grade <b>1st</b> dikhe → <b>Approve</b>.",
    "see": "Stock: Rani Gulabi <b>500 bunch</b>. Waste: Coating reject 25 bunch.",
    "actual": "500 25",
    "pass": true,

@@ -14,7 +14,7 @@ Sab step app mein button ke naam se chala ke check kiye: **15/15 sahi**.
    → Task #1 M1 par.
 4. **Logout** → **← Doosra number** → **9800000020** / **3320** → **Shift Shuru** → **Entry Daalo** → liya **52** · achha **50** · Waste ka grade **1st** → **Save**.
    → Waste 2 kg. "Mere task" mein **Target pura** (Rok do nahi).
-5. Owner login → **Approval** → **Approve**. Phir menu **Waste**.
+5. **Logout** → owner login → **Approval** → **Approve**. Phir menu **Waste**.
    → Moulded 50 kg. Waste: **Semi · 1st · 2.000 kg**.
 
 ## TC2 · Karigar: spec, dhaga, grade, cut
@@ -37,9 +37,9 @@ Sab step app mein button ke naam se chala ke check kiye: **15/15 sahi**.
 
 ## TC4 · Roz ki entry + final approval
 
-1. **← Doosra number** → **9800000022** / **3322** → **Shift Shuru** → **Entry Daalo** → Frames use hue **105** · Packet **10** · Maal ka grade **1st** → **Save karo**.
+1. **Logout** → **← Doosra number** → **9800000022** / **3322** → **Shift Shuru** → **Entry Daalo** → Frames use hue **105** · Packet **10** · Maal ka grade **1st** → **Save karo**.
    → Hisaab: reject **25 bunch**. "Mere task": **Target pura**.
-2. Owner login → menu **Coating** → tab **Final approval** → Grade **1st** dikhe → **Approve**.
+2. **Logout** → owner login → menu **Coating** → tab **Final approval** → Grade **1st** dikhe → **Approve**.
    → Stock: Rani Gulabi **500 bunch**. Waste: Coating reject 25 bunch.
 
 ## TC5 · Dispatch + bill + waste ka use
