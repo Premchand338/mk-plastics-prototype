@@ -48,4 +48,9 @@ Status: ☐ baaki · ☑ mil gaya (tareekh likho)
 | # | Kya | Jawab |
 |---|---|---|
 | E1 | Link (v14.7) par 3 test case chalao: `docs/guide/MK-Plastics-Test-Checklist.pdf` → result sheet ki photo | ☐ |
-| E2 | Moulding, Pearl, Karigar section ka review (screenshots) | Premchand ke paas · Claude ko dobara bhejna hai |
+| E2 | Moulding, Pearl, Karigar section ka review | ☑ 7 Dec (8 point → `docs/ACTION-PLAN-2026-12-07.md`) |
+| E3 | Forward kiya message "Very First Raw Materials For Plastic Beads…" poora bhejna | ☐ |
+
+## F. Review ke sawaal (S1–S8)
+
+Dekho `docs/ACTION-PLAN-2026-12-07.md` → section 3.

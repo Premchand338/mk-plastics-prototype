@@ -102,6 +102,10 @@ Last updated: 26 Nov 2026 · Branch: `claude/bold-pasteur-hc1dru` · Checklist: 
 - v14.7 file chahiye (TC3 ka Black PP return grade fix v14.7 mein hai). Dobara banana: `npm run checklist`.
 - Testing mein mila: coating entry ka approval **Coating → Final approval** tab par hota hai (Approval page par nahi) — checklist mein likha.
 
+## Review 7 Dec → action plan
+
+- Zahid bhai ke 8 point (Moulding, Pearl, Karigar): `docs/ACTION-PLAN-2026-12-07.md`. Kram: v14.8 (Rok do, grade 1st/2nd/3rd/Another, moulding waste grade) → v14.9 (buffer frame) → v14.10 (karigar: dhaga bhejna, guchha hisaab, ledger) → v14.11 (kharcha raw material). Pehle sawaal S1–S8.
+
 ## Pending list (7 Dec)
 
 - Zahid bhai se baaki sab ek jagah: `docs/PENDING-ZAHID.md` (A register number, B list, C haan/na, D CA, E testing).
