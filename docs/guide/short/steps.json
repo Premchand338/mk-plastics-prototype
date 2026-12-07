@@ -1,0 +1,140 @@
+{
+ "ts": 1796625465749,
+ "steps": [
+  {
+   "n": 1,
+   "who": "TC1 · Owner",
+   "do": "<b>Zero reset</b> → <b>Haan, zero karo</b> → login <b>9800000001</b> / <b>1111</b>.",
+   "see": "Home khulta hai.",
+   "actual": "",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 2,
+   "who": "TC1 · Owner",
+   "do": "Menu <b>Inward</b> → <b>Inward</b> → <b>GPPS 206 Semi (kg)</b> · Bill no. <b>B-1</b> · Kitna aaya <b>300</b> → <b>Save</b>.",
+   "see": "300 kg stock mein.",
+   "actual": "300",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 3,
+   "who": "TC1 · Owner",
+   "do": "Menu <b>Tasks</b> → <b>Moulding task</b> → <b>GPPS 206 Semi</b> · Size <b>3MM</b> · Target <b>50</b> → <b>Task do</b>.",
+   "see": "Task #1 M1 par.",
+   "actual": "1",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 4,
+   "who": "TC1 · Vinod",
+   "do": "<b>Logout</b> → <b>← Doosra number</b> → <b>9800000020</b> / <b>3320</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b> → liya <b>52</b> · achha <b>50</b> · Waste ka grade <b>1st</b> → <b>Save</b>.",
+   "see": "Waste 2 kg. \"Mere task\" mein <b>Target pura</b> (Rok do nahi).",
+   "actual": "1st,true,false",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 5,
+   "who": "TC1 · Owner",
+   "do": "Owner login → <b>Approval</b> → <b>Approve</b>. Phir menu <b>Waste</b>.",
+   "see": "Moulded 50 kg. Waste: <b>Semi · 1st · 2.000 kg</b>.",
+   "actual": "50 2",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 6,
+   "who": "TC2 · Owner",
+   "do": "Menu <b>Stock</b> → tab <b>Dhaga</b> → <b>Dhaga aaya</b> → <b>1×2</b> · <b>10</b> kg → <b>Stock mein jodo</b>.",
+   "see": "1×2: 10.000 kg.",
+   "actual": "10",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 7,
+   "who": "TC2 · Owner",
+   "do": "Menu <b>Karigar</b> → <b>Karigar ko bhejo</b> → <b>Tausif bhai</b> · <b>3MM Round · Semi (SR)</b> · <b>50</b> kg → <b>Bhejo + challan banao</b> → challan band (X).",
+   "see": "Bhejne se pehle box: <b>6,000 moti / frame</b>, andaazan <b>600 frame</b>.",
+   "actual": "50",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 8,
+   "who": "TC2 · Owner",
+   "do": "<b>Wapas lo</b> → Grade <b>1st</b> · Frame <b>150</b> · Kul wazan <b>53.2</b> · Dhaga <b>1×2</b> · Cut <b>0.5</b>.",
+   "see": "750 bunch · dhaga <b>3.724 kg</b> · dhaga stock <b>6.276 kg</b> · baaki <b>0.0 kg</b>.",
+   "actual": "150 frame = 9,00,000 moti 750 bunch Bead ka wazan (kul − dhaaga) 49.5 kg Loose + cut 0.5 kg Dhaga: 53.200 kg × 70 g 3.724 kg 1×2 dhaga stock iske baad 6.276 kg Cut → waste (Semi · 1st grade) 0.500 kg Iske baad baaki 0.0 kg",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 9,
+   "who": "TC2 · Owner",
+   "do": "<b>Threaded maal aaya</b> → <b>Move to Pearl coating</b>.",
+   "see": "Lot 750 bunch coating mein. Waste: Semi 1st = 2.000 + cut 0.500 = <b>2.500 kg</b>.",
+   "actual": "750 cq 2.5",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 10,
+   "who": "TC3 · Owner",
+   "do": "Menu <b>Orders</b> → <b>Naya order</b> → <b>Laxmi Lace Works</b> · Item <b>3. 3MM Semi · 60B</b> · <b>Double</b> · <b>Rani Gulabi</b> · packet <b>10</b> → <b>Slip save karo</b>.",
+   "see": "Slip <b>#224</b>. Popup: <b>Coating task do (10 packet · 100 frame)</b>.",
+   "actual": "224 Order #224 save ho gaya Laxmi Lace Works Ab aap tay karo: jo maal taiyaar hai uska bill banao, jo kam hai uske liye Pearl / Metalizing unit ko coating task do. 3MM Round Rani Gulabi · Semi · Double (SR) 10 packet = 500 bunch · taiyaar 0 bunch Coating task do (10 packet · 100 frame) Baad mein",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 11,
+   "who": "TC3 · Owner",
+   "do": "<b>Coating task do</b> → Machine <b>P1</b> → <b>Task do</b>.",
+   "see": "Task: 10 packet → <b>100 frame</b> target.",
+   "actual": "10 100 P1",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 12,
+   "who": "TC4 · Salman",
+   "do": "<b>← Doosra number</b> → <b>9800000022</b> / <b>3322</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b> → Frames use hue <b>105</b> · Packet <b>10</b> · Maal ka grade <b>1st</b> → <b>Save karo</b>.",
+   "see": "Hisaab: reject <b>25 bunch</b>. \"Mere task\": <b>Target pura</b>.",
+   "actual": "1st,25,true",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 13,
+   "who": "TC4 · Owner",
+   "do": "Owner login → menu <b>Coating</b> → tab <b>Final approval</b> → Grade <b>1st</b> dikhe → <b>Approve</b>.",
+   "see": "Stock: Rani Gulabi <b>500 bunch</b>. Waste: Coating reject 25 bunch.",
+   "actual": "500 25",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 14,
+   "who": "TC5 · Owner",
+   "do": "Menu <b>Orders</b> → Slip #224 kholo → <b>Dispatch karo</b> → Gaadi <b>MH04 AB 1234</b> · <b>Abhi bill banao</b> → <b>Dispatch + bill banao</b>.",
+   "see": "Invoice <b>MK/26-27/0001 · ₹6,136</b> · WhatsApp · PDF download. Stock 500 → 0.",
+   "actual": "MK/26-27/0001 6136 0",
+   "pass": true,
+   "shot": null
+  },
+  {
+   "n": 15,
+   "who": "TC5 · Owner",
+   "do": "Invoice band (X) → menu <b>Waste</b> → <b>Semi · 1st</b> par <b>Use karo</b> → <b>Scrap becho</b> · <b>2.5</b> kg · Kharidaar <b>Raju</b> · Rate <b>20</b> → <b>Save karo</b>.",
+   "see": "Rakam <b>₹50</b>. Semi 1st abhi <b>0</b>, Use karo button hat jaata hai.",
+   "actual": "50 0",
+   "pass": true,
+   "shot": null
+  }
+ ]
+}

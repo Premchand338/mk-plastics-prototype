@@ -10,7 +10,8 @@
     "release": "node tools/release.js",
     "review": "node tools/review.js",
     "guide": "node tools/test-cases.js && node tools/guide.js",
-    "checklist": "node tools/manual-tests.js && node tools/manual-guide.js"
+    "checklist": "node tools/manual-tests.js && node tools/manual-guide.js",
+    "short": "node tools/short-tests.js"
   },
   "devDependencies": {
     "playwright": "^1.48.0"
