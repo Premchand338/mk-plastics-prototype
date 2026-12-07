@@ -22,7 +22,7 @@ Aur: Zahid bhai ne ek message forward kiya "Very First Raw Materials For Plastic
 
 | Version | Kya | Point | Andaaza | Kis par tika |
 |---|---|---|---|---|
-| **v14.8** | Jaldi wale fix: "Rok do" sirf target se pehle · quality grade 1st / 2nd / 3rd / Another (coating + karigar) · moulding waste grade-wise | R5, R3, R6 | 1 din | S3, S4 ke jawab |
+| ✅ **v14.8** (7 Dec) | Jaldi wale fix: "Rok do" sirf target se pehle · quality grade 1st / 2nd / 3rd / Another (coating + karigar) · moulding waste grade-wise | R5, R3, R6 | 1 din | S3, S4 ke jawab |
 | **v14.9** | Coating task buffer frames + bache frame ka hisaab | R4 | 1 din | S5, S6 |
 | **v14.10** | Karigar: dhaga bhejna · guchha ka alag hisaab · karigar ledger (saara len-den) | R2, R1, R7 | 2 din | S1, S2, S7; pending B2 (dhaga type) |
 | **v14.11** | Kharcha: raw material kharid saaf | R8 | 1 din | S8 |
@@ -43,6 +43,26 @@ Har version: naya layer file (`js/17-v14-…` se aage), test file, `npm test` (s
 | S7 | R7 | Karigar ledger mein paisa bhi chahiye (mazdoori, advance / kharchi)? Mahine ka hisaab print / WhatsApp karna hai? |
 | S8 | R8 | Kharcha mein raw material kharid ka rate bill se (inward par) hi bharenge, ya mahine ke end mein? GST alag dikhana hai? |
 
-## 4. Abhi tak bana (yaad ke liye)
+## 4. Jawab (7 Dec, Premchand se)
+
+| Sawaal | Jawab |
+|---|---|
+| S1 (R1) | Guchha ke hisaab ka **alag tab**: ready → in progress → waste tak, har stage par guchha |
+| S2 (R2) | Dhaga kg / roll: abhi jawab nahi (default: kg) |
+| S3 (R3) | 1st / 2nd / 3rd / **Another (naya naam likh sakein)**. SR / TR: jawab nahi → rahega |
+| S4 (R6) | Moulding waste ka grade **operator dalega** |
+| Naya | Grade-wise waste ka use: **scrap becho, reuse, regrind** |
+| S5 (R4) | Buffer frame **har task mein owner khud dega** |
+| S6 (R4) | Bache buffer frame **usi lot mein wapas** |
+| S7 (R7) | Karigar ke hisaab mein **paisa bhi** (mazdoori, advance); **mahine ka hisaab print / WhatsApp** |
+| S8 (R8) | Raw material rate **bill aate hi** (inward par). GST alag: jawab nahi |
+| Plan R2–R8 | Sab **haan** |
+
+## 5. Status
+
+- ✅ v14.8 bana (7 Dec): R5, R3, R6 + waste ka use (scrap / reuse / regrind). `releases/v14.8-grade-waste/`.
+- Agla: v14.9 buffer frame (R4).
+
+## 6. Abhi tak bana (yaad ke liye)
 
 Sections 1–7 bane (v14.1–v14.7), Section 8 (contractor) ruka. Link par v14.7. Guide PDF + test checklist PDF `docs/guide/` mein.

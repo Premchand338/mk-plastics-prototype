@@ -41,7 +41,7 @@ const tcHTML=t=>`<section class="page"><div class="tc-h"><div class="eyebrow">Te
 </section>`;
 const html=`<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>MK Plastics · Test checklist</title><style>${css}</style></head><body>
 <section>
- <div class="eyebrow">MK Plastics · Beads Bazaar · App v14.7</div>
+ <div class="eyebrow">MK Plastics · Beads Bazaar · App v14.8</div>
  <h1 style="margin:8px 0 6px">3 Test case:<br>Zero reset se shuru</h1>
  <p style="font-size:11pt;color:var(--muted)">Har test ek saaf app se shuru hota hai. Har step: <b>kya karo</b> → <b>kya dikhna chahiye</b> → sahi ho toh ☐ par tick, galat ho toh Note mein likho.</p>
  <div class="cols" style="margin-top:12px">
@@ -53,13 +53,13 @@ const html=`<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>MK
    <li>Har test se pehle <b>Zero reset → Haan, zero karo</b>. Masters (rate list, users, pirai spec, dhaga register) bache rehte hain.</li>
    <li>User badalna: <b>Logout</b> → <b>← Doosra number</b> → naya mobile → <b>Aage badho</b> → PIN.</li>
    <li>Staff (Vinod / Salman) pehle <b>Shift Shuru</b>, phir <b>Entry Daalo</b>.</li>
-   <li><b>Moulding</b> ki entry: menu <b>Approval</b>. <b>Coating</b> ki entry: menu <b>Coating → Final approval</b>.</li>
+   <li>Entry mein <b>grade</b> zaroori: moulding mein waste ka grade, coating mein maal ka grade (1st / 2nd / 3rd / Another).</li><li><b>Moulding</b> ki entry: menu <b>Approval</b>. <b>Coating</b> ki entry: menu <b>Coating → Final approval</b>.</li>
    <li>Jo number "Kya dikhna chahiye" mein hain, wahi aane chahiye (jaise ₹6,136). Thoda bhi alag ho toh Note mein likho.</li>
    <li>Kuch dropdown chip ki tarah dikhte hain: naam par tap karo.</li>
    <li>Laptop par chalao (side menu dikhta hai). Phone par menu neeche "Aur" mein hota hai.</li>
   </ul></div>
  </div>
- <p class="small" style="margin-top:10px">Yeh saare step pehle app mein button ke naam se click karke chalaye gaye: <b>${passed}/${total} sahi</b> (${new Date(D.ts).toLocaleDateString('en-IN')}). File: <code>releases/v14.7-routing-task-boxes/mk-prototype-v14.7.html</code>.</p>
+ <p class="small" style="margin-top:10px">Yeh saare step pehle app mein button ke naam se click karke chalaye gaye: <b>${passed}/${total} sahi</b> (${new Date(D.ts).toLocaleDateString('en-IN')}). File: <code>releases/v14.8-grade-waste/mk-prototype-v14.8.html</code>.</p>
 </section>
 ${D.cases.map(tcHTML).join('')}
 <section class="page"><h2>Result sheet</h2><p class="small">Test ke baad bharo aur photo bhej do.</p>
@@ -71,5 +71,5 @@ ${D.cases.map(tcHTML).join('')}
  const b=await chromium.launch(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{});const p=await (await b.newContext()).newPage();
  await p.goto('file://'+out);await p.waitForTimeout(400);const pdf=path.join(gd,'MK-Plastics-Test-Checklist.pdf');
  await p.pdf({path:pdf,format:'A4',printBackground:true,displayHeaderFooter:true,margin:{top:'14mm',bottom:'16mm',left:'12mm',right:'12mm'},headerTemplate:'<div></div>',
-  footerTemplate:'<div style="width:100%;font-size:7.5pt;color:#8A8796;padding:0 12mm;display:flex;justify-content:space-between;font-family:Inter,sans-serif"><span>MK Plastics · 3 Test case (Zero reset se) · v14.7</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'});
+  footerTemplate:'<div style="width:100%;font-size:7.5pt;color:#8A8796;padding:0 12mm;display:flex;justify-content:space-between;font-family:Inter,sans-serif"><span>MK Plastics · 3 Test case (Zero reset se) · v14.8</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'});
  await b.close();console.log('PDF',path.relative(root,pdf),(fs.statSync(pdf).size/1048576).toFixed(1)+' MB')})();

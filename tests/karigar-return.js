@@ -64,7 +64,7 @@ const {chromium}=require('playwright');const path=require('path');
   await p.evaluate(()=>{closeModal();S.view='karigar';render()});const kp=await p.evaluate(()=>document.querySelector('#app .tw').textContent);
   ok(tag,'karigar page: grade + dhaga + cut',/1st · dhaga 2\.828 kg · cut 0\.800 kg/.test(kp),kp.slice(0,200));const kOv=await ov();ok(tag,'karigar page fits',!kOv,kOv);
   await p.evaluate(()=>{S.view='waste';render()});const wp=await p.evaluate(()=>document.getElementById('app').textContent);
-  ok(tag,'3.6 waste page: cut by grade',/Pirai ka cut/.test(wp)&&/0\.800 kg/.test(wp),'');const wOv=await ov();ok(tag,'waste page fits',!wOv,wOv);
+  ok(tag,'3.6 waste page: cut by grade (v14.8: one grade table)',/Grade ke hisaab se waste/.test(wp)&&/Semi\s*1st\s*–\s*0\.800 kg/.test(wp),'');const wOv=await ov();ok(tag,'waste page fits',!wOv,wOv);
   const quiet=await p.evaluate(()=>!getAlerts().some(a=>/dhaga/.test(a[2])));ok(tag,'4.3 no alert for unused types at 0 (reorder 0)',quiet,quiet);
   // 4.3 alerts: reorder 8 kg → low; then use more than stock → negative
   await p.evaluate(()=>{S.dhagaTypes.find(t=>t.n==='1×2').re=8});

@@ -5,6 +5,7 @@ Banane ka tarika: `npm test` pass → `node tools/release.js v14.N slug` → us 
 
 | Version | Date | Section | Folder · link | Status |
 |---|---|---|---|---|
+| v14.8 | 7 Dec 2026 | Review 7 Dec: Rok do, grade 1st/2nd/3rd/Another, moulding waste grade, waste ka use | [v14.8-grade-waste](v14.8-grade-waste/) | Bana · link par nahi (v14.7 hai) |
 | v14.7 | 26 Nov 2026 | 5 · Line routing (test se pakka) + owner ke task box (Q6 ke liye) + no-spec return bug fix | [v14.7-routing-task-boxes](v14.7-routing-task-boxes/) · [link](https://claude.ai/artifact/3b81iMAGmvTXbEhwSSz414) | Link par (28 Nov) · owner test baaki |
 | v14.6 | 26 Nov 2026 | 7 · Roz ki entry (work date, frames + packet, reject bunch → waste, owner tab) | [v14.6-daily-entry](v14.6-daily-entry/) | v14.7 mein shaamil |
 | v14.5 | 26 Nov 2026 | 6 · Packet se frame (exact P2 + allowance 2.8, target) | [v14.5-packets-frames](v14.5-packets-frames/) | v14.6 mein shaamil |

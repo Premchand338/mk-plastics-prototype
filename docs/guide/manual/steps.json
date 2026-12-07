@@ -1,5 +1,5 @@
 {
- "ts": 1795867528032,
+ "ts": 1796624714739,
  "cases": [
   {
    "id": "TC1",
@@ -55,7 +55,7 @@
     {
      "n": 6,
      "who": "Vinod",
-     "do": "<b>Entry Daalo</b> → task #1 · Raw material liya <b>105</b> kg · Achha maal <b>100</b> kg → <b>Save</b>.",
+     "do": "<b>Entry Daalo</b> → task #1 · Raw material liya <b>105</b> kg · Achha maal <b>100</b> kg · Waste ka grade <b>1st</b> → <b>Save</b>.",
      "see": "Waste 5 kg apne aap. Entry admin ke paas approval ke liye.",
      "actual": "pending",
      "pass": true,
@@ -93,7 +93,7 @@
      "who": "Owner",
      "do": "<b>Bhejo + challan banao</b>.",
      "see": "Job-work challan: \"Pirai kaise karni hai\" box (30 · 2 · 60 · 100 · 6,000).",
-     "actual": "MK Plastics Beads Bazaar · Bhiwandi, Mumbai 421302, Maharashtra GSTIN 27XXXXXXXXXX1Z0 (sample) DELIVERY CHALLAN · JOB WORK JW/26-27/0001 28/11/2026 Karigar (job worker) Tausif bhai Bhiwandi, Bhiwandi Maksad Job work: dhaage mein pirona Sec. 143 CGST Act · Rule 55 # VIVRAN HSN QTY ANDAAZIT KEEMAT 1 3MM Round · Semi (SR) Moulded beads, bina rang, bina dhaage · Pearl line 3926 100.0 kg ₹13,500 Pirai kaise karni hai 3MM Semi · 60B · P2 30 ladi = 1 guchha 2 guchha = 1 frame 60 ladi / frame 100 moti / ladi 6,000 moti / frame Andaazan 1,200 frame wapas · Wapas frame / guchha mein lena · 1 bunch = 1,200 moti Wapas kab tak 13/12/2026 Wapas kaise aayega Frame / guchha (moti + dhaaga) Chhoot 1.5% · ₹4/bunch Sample format hai, CA se confirm karein. MK Plastics ki taraf se Karigar ka sign",
+     "actual": "MK Plastics Beads Bazaar · Bhiwandi, Mumbai 421302, Maharashtra GSTIN 27XXXXXXXXXX1Z0 (sample) DELIVERY CHALLAN · JOB WORK JW/26-27/0001 7/12/2026 Karigar (job worker) Tausif bhai Bhiwandi, Bhiwandi Maksad Job work: dhaage mein pirona Sec. 143 CGST Act · Rule 55 # VIVRAN HSN QTY ANDAAZIT KEEMAT 1 3MM Round · Semi (SR) Moulded beads, bina rang, bina dhaage · Pearl line 3926 100.0 kg ₹13,500 Pirai kaise karni hai 3MM Semi · 60B · P2 30 ladi = 1 guchha 2 guchha = 1 frame 60 ladi / frame 100 moti / ladi 6,000 moti / frame Andaazan 1,200 frame wapas · Wapas frame / guchha mein lena · 1 bunch = 1,200 moti Wapas kab tak 22/12/2026 Wapas kaise aayega Frame / guchha (moti + dhaaga) Chhoot 1.5% · ₹4/bunch Sample format hai, CA se confirm karein. MK Plastics ki taraf se Karigar ka sign",
      "pass": true,
      "shot": "TC1-03.jpg"
     },
@@ -145,7 +145,7 @@
     {
      "n": 16,
      "who": "Salman",
-     "do": "<b>Logout</b> → <b>← Doosra number</b> → <b>9800000022</b> → PIN <b>3322</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b>. Work date <b>kal</b> (pehle se). Task #2 · Frames use hue <b>105</b> · Kitne packet bane <b>10</b>.",
+     "do": "<b>Logout</b> → <b>← Doosra number</b> → <b>9800000022</b> → PIN <b>3322</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b>. Work date <b>kal</b> (pehle se). Task #2 · Frames use hue <b>105</b> · Kitne packet bane <b>10</b> · Maal ka grade <b>1st</b>.",
      "see": "Hisaab box: 105 × 6,000 = 6,30,000 moti · 10 × 60,000 = 6,00,000 · Reject = <b>25 bunch</b> → Waste. Task: Pehle 0 + aaj 105.",
      "actual": "Hisaab (owner ka tareeka) 105 frame × 6,000 moti = 6,30,000 moti 10 packet × 60,000 moti = 6,00,000 moti Reject = 30,000 ÷ 1,200 = 25 bunch → Waste (Coating reject) Stock mein: 10 × 50 = 500 bunch (approval ke baad)",
      "pass": true,
@@ -174,7 +174,7 @@
      "who": "Owner",
      "do": "Menu <b>Orders</b> → tab <b>Party-wise</b>.",
      "see": "Laxmi Lace Works · Slip #224: Rani Gulabi Order 10 · Bane <b>10</b> · Baaki ✓ ; Green Order 10 · Bane 0 · Baaki <b>10</b>.",
-     "actual": "1Slip #224 28 Nov · Bhiwandi → Mumbai Maal ka intezaar ITEM RANG ORDER BANE BAAKI 3MM Round · SR · Double Rani Gulabi 10 10 3MM Round · SR · Double Green 10 0 10 Order kholo",
+     "actual": "1Slip #224 07 Dec · Bhiwandi → Mumbai Maal ka intezaar ITEM RANG ORDER BANE BAAKI 3MM Round · SR · Double Rani Gulabi 10 10 3MM Round · SR · Double Green 10 0 10 Order kholo",
      "pass": true,
      "shot": "TC1-08.jpg"
     },
@@ -252,7 +252,7 @@
     {
      "n": 6,
      "who": "Vinod",
-     "do": "<b>Entry Daalo</b> → task #1 · Raw material liya <b>52</b> kg · Achha maal <b>50</b> kg → <b>Save</b>.",
+     "do": "<b>Entry Daalo</b> → task #1 · Raw material liya <b>52</b> kg · Achha maal <b>50</b> kg · Waste ka grade <b>1st</b> → <b>Save</b>.",
      "see": "Waste 2 kg apne aap. Entry admin ke paas approval ke liye.",
      "actual": "pending",
      "pass": true,
@@ -334,8 +334,8 @@
      "n": 15,
      "who": "Owner",
      "do": "Menu <b>Waste</b> → neeche dekho.",
-     "see": "\"Semi waste\" <b>2.800 kg</b> (2 kg moulding + 0.800 cut). \"Pirai ka cut · grade ke hisaab se\": Semi · 1st grade <b>0.800 kg</b>.",
-     "actual": "Prototype Logout Online Hinglish Zero reset MK Plastics BEADS BAZAAR ROZ KA KAAM Home Tasks Approval Karigar Coating 1 Dispatch MAAL AUR STOCK Inward 1 Stock Waste Rate list BIKRI AUR PAISA Orders Khaata Kharcha Reports ADMIN Record Team Guide O Owner Admin · saari units ADMIN · SAARI UNITS Waste Online 18 Kul waste abhi 2.8 kg Is mahine bana 2.0 kg Regrind hua (kul) 0.0 kg Type ke hisaab se waste Moulding entry approve hote hi waste yahan judta hai, raw material ke type ke hisaab se. TYPE ABHI STOCK IS MAHINE BANA REGRIND HUA Semi waste 2.8 kg 2.0 kg 0.0 kg Regrind Pirai ka cut · grade ke hisaab se Karigar se wapas aaya cut (jo moti pir nahi saki). Upar type ke waste mein bhi juda hai. TYPE 1ST GRADE 2ND GRADE 3RD GRADE KUL Semi waste 0.800 kg – – 0.800 kg",
+     "see": "\"Semi waste\" <b>2.800 kg</b>. Table \"Grade ke hisaab se waste\": Semi · <b>1st</b> · Moulding 2.000 · Cut 0.800 · Abhi <b>2.800 kg</b> · button <b>Use karo</b> (scrap becho / reuse / regrind).",
+     "actual": "Prototype Logout Online Hinglish Zero reset MK Plastics BEADS BAZAAR ROZ KA KAAM Home Tasks Approval Karigar Coating 1 Dispatch MAAL AUR STOCK Inward 1 Stock Waste Rate list BIKRI AUR PAISA Orders Khaata Kharcha Reports ADMIN Record Team Guide O Owner Admin · saari units ADMIN · SAARI UNITS Waste Online 18 Kul waste abhi 2.8 kg Is mahine bana 2.0 kg Regrind hua (kul) 0.0 kg Type ke hisaab se waste Moulding entry approve hote hi waste yahan judta hai, raw material ke type ke hisaab se. TYPE ABHI STOCK IS MAHINE BANA REGRIND HUA Semi waste 2.8 kg 2.0 kg 0.0 kg Grade ke hisaab se waste Moulding ka waste (operator ka grade) + karigar ka cut (return ka grade). Har grade ko scrap becho, reuse ya regrind karo. TYPE GRADE MOULDING CUT USE HUA ABHI Semi 1st 2.000 kg 0.800 kg – 2.800 kg Use karo",
      "pass": true,
      "shot": "TC2-04.jpg"
     },
@@ -344,7 +344,7 @@
      "who": "Owner",
      "do": "Menu <b>Karigar</b>.",
      "see": "Tausif bhai ki line: Frame aaye <b>120</b> (600 bunch) · <b>1st · dhaga 2.828 kg · cut 0.800 kg</b> · baaki ~6.6 kg.",
-     "actual": "BEAD KARIGAR BHEJA FRAME AAYE WAZAN (DHAAGE KE SAATH) BAAKI HAALAT 3MM Round · Semi (SR) Pearl line · 30×2×100 Tausif bhai JW/26-27/0001 45.0 kg 28 Nov 120 600 bunch 40.4 kg 1st · dhaga 2.828 kg · cut 0.800 kg 6.6 kg 0 din Wapas lo Challan",
+     "actual": "BEAD KARIGAR BHEJA FRAME AAYE WAZAN (DHAAGE KE SAATH) BAAKI HAALAT 3MM Round · Semi (SR) Pearl line · 30×2×100 Tausif bhai JW/26-27/0001 45.0 kg 07 Dec 120 600 bunch 40.4 kg 1st · dhaga 2.828 kg · cut 0.800 kg 6.6 kg 0 din Wapas lo Challan",
      "pass": true,
      "shot": "TC2-05.jpg"
     },
@@ -433,7 +433,7 @@
      "who": "Owner",
      "do": "Invoice par <b>WhatsApp</b> aur <b>PDF download</b> dekho (PDF: print → \"Save as PDF\").",
      "see": "WhatsApp message: bill no., Shree Ganesh Garments, Slip 224, gaadi, Total ₹4,909. PDF mein sirf bill ka kaagaz.",
-     "actual": "https://wa.me/?text=*MK Plastics · Beads Bazaar*\nTax Invoice MK/26-27/0001 · 28/11/2026\nShree Ganesh Garments, Surat\nOrder slip 224 · Bhiwandi → Surat\nGaadi: GJ05 XY 4321\n\n• 3MM Round Off White · Semi · Double (SR): 8 packet · 400 bunch × ₹10.40 = ₹4,160.00\n\n*Total: ₹4,909*",
+     "actual": "https://wa.me/?text=*MK Plastics · Beads Bazaar*\nTax Invoice MK/26-27/0001 · 7/12/2026\nShree Ganesh Garments, Surat\nOrder slip 224 · Bhiwandi → Surat\nGaadi: GJ05 XY 4321\n\n• 3MM Round Off White · Semi · Double (SR): 8 packet · 400 bunch × ₹10.40 = ₹4,160.00\n\n*Total: ₹4,909*",
      "pass": true,
      "shot": null
     },
@@ -476,7 +476,7 @@
     {
      "n": 13,
      "who": "Vinod",
-     "do": "<b>Entry Daalo</b> → task #1 · Raw material liya <b>52</b> kg · Achha maal <b>50</b> kg → <b>Save</b>.",
+     "do": "<b>Entry Daalo</b> → task #1 · Raw material liya <b>52</b> kg · Achha maal <b>50</b> kg · Waste ka grade <b>1st</b> → <b>Save</b>.",
      "see": "Waste 2 kg apne aap. Entry admin ke paas approval ke liye.",
      "actual": "pending",
      "pass": true,

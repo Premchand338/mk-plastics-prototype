@@ -33,10 +33,10 @@ const {chromium}=require('playwright');const path=require('path');
   const fit=await p.evaluate(()=>{const x=document.getElementById('rjx');return x.scrollHeight<=x.clientHeight+1});ok(tag,'working box shows all its lines',fit,fit);
   // too many packets is blocked
   await p.fill('#f-pk','7');await p.waitForTimeout(80);
-  const n0=await p.evaluate(()=>S.entries.length);await c('form[data-f=entry] button[type=submit]');
+  const n0=await p.evaluate(()=>S.entries.length);await p.click('label:has(input[name=cgrade][value="1st"])');await c('form[data-f=entry] button[type=submit]');
   const blk=await p.evaluate(n0=>({n:S.entries.length-n0,e:document.getElementById('ferr').textContent}),n0);ok(tag,'7 packets from 60 frames blocked',blk.n===0&&/Packet/.test(blk.e),blk);
   await p.fill('#f-pk','5');await p.waitForTimeout(80);
-  await c('form[data-f=entry] button[type=submit]');
+  await p.click('label:has(input[name=cgrade][value="1st"])');await c('form[data-f=entry] button[type=submit]');
   const e1=await p.evaluate(()=>{const e=S.entries[S.entries.length-1];return {pk:e.pkMode,fin:e.fin,packets:e.packets,out:e.out,rej:e.reject,input:e.input,wd:ymd14(e.workDate)}});
   ok(tag,'entry saved the owner way',e1.pk===true&&e1.fin===60&&e1.packets===5&&e1.out===250&&near(e1.rej,50)&&e1.input===300,e1);ok(tag,'work date stored',e1.wd===yest,e1.wd);
 
@@ -45,7 +45,7 @@ const {chromium}=require('playwright');const path=require('path');
   await p.fill('#f-in','40');await p.fill('#f-rej','2');await p.waitForTimeout(80);
   const tp2=await p.evaluate(()=>document.getElementById('tpg').textContent);ok(tag,'progress counts the earlier entry (60 + 40 = 100)',/Pehle 60 \+ aaj 40 = 100/.test(tp2),tp2);
   const hidden=await p.evaluate(()=>document.getElementById('rjx').hidden);ok(tag,'no owner working when packets blank',hidden,hidden);
-  await c('form[data-f=entry] button[type=submit]');
+  await p.click('label:has(input[name=cgrade][value="1st"])');await c('form[data-f=entry] button[type=submit]');
   const e2=await p.evaluate(()=>{const e=S.entries[S.entries.length-1];return {pk:!!e.pkMode,out:e.out,frej:e.frej}});ok(tag,'old way unchanged: 38 × 5 = 190 bunch',!e2.pk&&e2.out===190&&e2.frej===2,e2);
 
   // approval: owner-way entry → 250 bunch to stock, 50 bunch reject → waste

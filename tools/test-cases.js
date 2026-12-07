@@ -26,7 +26,7 @@ const near=(a,b,e=0.01)=>Math.abs(a-b)<e;
  const mould=async({p,c,ev},rm,size,inKg,outKg,lineZ)=>{ // inward → moulding task → M1 entry → approve
   await ev(()=>{S.user='admin';S.view='maal';render();inwardModal()});await p.selectOption('#im',rm);await p.fill('#ib','BILL/'+rm);await p.fill('#iq','300');await c('form[data-f=inward] button[type=submit]');
   await ev(()=>{closeModal();taskModal()});if(lineZ){await c('label:has(input[name=line][value=Z])')}await p.selectOption('#trm',rm);await p.selectOption('#tsz',size);await p.fill('#ttg',String(outKg));await c('form[data-f=task] button[type=submit]');
-  await ev(()=>{closeModal();S.user='stM1';S.shift.M1={start:Date.now(),stop:null,down:0,ended:false};render();entryModal()});await p.fill('#f-in',String(inKg));await p.fill('#f-out',String(outKg));await c('form[data-f=entry] button[type=submit]');
+  await ev(()=>{closeModal();S.user='stM1';S.shift.M1={start:Date.now(),stop:null,down:0,ended:false};render();entryModal()});await p.fill('#f-in',String(inKg));await p.fill('#f-out',String(outKg));await p.click('label:has(input[name=wgrade][value="1st"])');await c('form[data-f=entry] button[type=submit]');
   await ev(()=>{closeModal();S.user='admin';render();ACT.approve({dataset:{id:S.entries[S.entries.length-1].id}})});};
 
  /* ============ TC1 ============ */
@@ -59,7 +59,7 @@ const near=(a,b,e=0.01)=>Math.abs(a-b)<e;
   const ct=await ev(()=>[document.getElementById('ctpk').value,document.getElementById('ctt').value]);
   await step({sec:'Coating task',do:'"Coating task do" (Rani Gulabi).',expect:'10 packet → 100 frame (3MM Semi exact 10 frame / packet, allowance abhi nahi)',actual:`${ct[0]} packet → ${ct[1]} frame`,pass:ct.join()==='10,100',shot:await shot('coat-task','#modal-root .sheet')});
   await c('form[data-f=coatTask] button[type=submit]');
-  await ev(()=>{closeModal();S.user='stP1';S.shift.P1={start:Date.now(),stop:null,down:0,ended:false};render();entryModal()});await p.fill('#f-in','105');await p.fill('#f-pk','10');await p.waitForTimeout(120);
+  await ev(()=>{closeModal();S.user='stP1';S.shift.P1={start:Date.now(),stop:null,down:0,ended:false};render();entryModal()});await p.fill('#f-in','105');await p.fill('#f-pk','10');await p.click('label:has(input[name=cgrade][value="1st"])');await p.waitForTimeout(120);
   const rj=await ev(()=>document.getElementById('rjx').textContent);
   await step({sec:'Roz ki entry',do:'Salman (P1), agle din: work date kal, frames use hue 105, packet bane 10.',expect:'(105 × 6,000 − 10 × 60,000) ÷ 1,200 = 25 bunch reject',actual:(rj.match(/[\d.]+ bunch → Waste/)||[''])[0],pass:/25 bunch → Waste/.test(rj),shot:await shot('daily-entry','#modal-root .sheet')});
   await c('form[data-f=entry] button[type=submit]');
@@ -106,7 +106,7 @@ const near=(a,b,e=0.01)=>Math.abs(a-b)<e;
   await ev(()=>{S.view='stock';S.ui.stockTab='dhaga';render();scrollTo(0,0)});
   await step({sec:'Dhaga alert',do:'Stock → Dhaga tab.',expect:'1×2: 2.172 kg, "kam hai", tab par badge',actual:await ev(()=>(document.querySelector('#app .dhc.low')||{}).textContent||''),pass:await ev(()=>/2\.172 kg/.test((document.querySelector('#app .dhc.low')||{}).textContent||'')),shot:await shot('dhaga-low','#app')});
   await ev(()=>{S.view='waste';render();scrollTo(0,document.body.scrollHeight)});
-  await step({sec:'Waste',do:'Waste page.',expect:'"Pirai ka cut · grade ke hisaab se": Semi 1st 0.800 kg',actual:await ev(()=>/Pirai ka cut/.test(document.getElementById('app').textContent)?'Semi waste · 1st grade 0.800 kg':''),pass:await ev(()=>/Pirai ka cut/.test(document.getElementById('app').textContent)),shot:await shot('waste','#app')});
+  await step({sec:'Waste',do:'Waste page.',expect:'"Grade ke hisaab se waste": Semi 1st · moulding 2.000 + cut 0.800 = 2.800 kg',actual:await ev(()=>/Grade ke hisaab se waste/.test(document.getElementById('app').textContent)?'Semi 1st: 2.800 kg':''),pass:await ev(()=>/Semi\s*1st\s*2\.000 kg\s*0\.800 kg\s*–\s*2\.800 kg/.test(document.getElementById('app').textContent)),shot:await shot('waste','#app')});
   await ev(()=>{S.view='karigar';render();scrollTo(0,0)});
   await step({sec:'Karigar page',do:'Karigar page.',expect:'Frame aaye 120 · 1st · dhaga 2.828 · cut 0.800',actual:await ev(()=>(document.querySelector('#app .tw tbody').textContent.match(/1st · dhaga [\d.]+ kg · cut [\d.]+ kg/)||[''])[0]),pass:await ev(()=>/1st · dhaga 2\.828 kg · cut 0\.800 kg/.test(document.querySelector('#app .tw tbody').textContent)),shot:await shot('karigar-page','#app')});
  });

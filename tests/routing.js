@@ -19,7 +19,7 @@ const {chromium}=require('playwright');const path=require('path');
   const rmList=await p.evaluate(()=>[...document.querySelectorAll('#trm option')].map(o=>o.value).join());ok(tag,'Metalizing line lists only its raw material',rmList==='rm5',rmList);
   await p.selectOption('#trm','rm5');await p.selectOption('#tsz','6MM');await p.fill('#ttg','50');await c('form[data-f=task] button[type=submit]');
   const mt=await p.evaluate(()=>S.tasks[S.tasks.length-1].line);ok(tag,'moulding task line = raw material line (Z)',mt==='Z',mt);
-  await p.evaluate(()=>{closeModal();S.user='stM1';S.shift.M1={start:Date.now(),stop:null,down:0,ended:false};render();entryModal()});await p.fill('#f-in','52');await p.fill('#f-out','50');await c('form[data-f=entry] button[type=submit]');
+  await p.evaluate(()=>{closeModal();S.user='stM1';S.shift.M1={start:Date.now(),stop:null,down:0,ended:false};render();entryModal()});await p.fill('#f-in','52');await p.fill('#f-out','50');await p.click('label:has(input[name=wgrade][value="1st"])');await c('form[data-f=entry] button[type=submit]');
   const [key,nP]=await p.evaluate(()=>{closeModal();S.user='admin';render();ACT.approve({dataset:{id:S.entries[S.entries.length-1].id}});return [keysAt('PLAIN:Z')[0],keysAt('PLAIN:P').length]});
   ok(tag,'moulded stock lands in PLAIN:Z, not Pearl',!!key&&nP===0,[key,nP]);
   await p.evaluate(()=>karSendModal());await p.waitForTimeout(80);

@@ -53,6 +53,7 @@ js/
   14-v14-frames.js         packet se frame: exact (P2) + owner allowance, task target
   15-v14-daily-entry.js    roz ki entry: work date, frames + packet, reject bunch → waste, owner tab
   16-v14-task-fields.js    line routing dikhana + owner ke coating task box
+  17-v14-grade-waste.js    review 7 Dec: Target pura, grade 1st/2nd/3rd/Another, waste grade + use
   99-boot.js               app start
 tools/build.js             sab kuch ek single HTML file mein jodta hai (dist/)
 tools/release.js           build + releases/<version>/ folder
@@ -69,6 +70,7 @@ tests/karigar-return.js    Section 3 + 4 (return slip, dhaga) ke checks
 tests/frames.js            Section 6 (packet se frame) ke checks
 tests/daily-entry.js       Section 7 (roz ki entry) ke checks
 tests/routing.js           Section 5 (Metalizing ka raasta, task box) ke checks
+tests/grade-waste.js       v14.8 (grade, Target pura, waste ka use) ke checks
 releases/                  har section ki shareable file + notes + screenshots
 docs/                      client review checklist + owner ke registers (CSV)
 docs/guide/                MK-Plastics-Guide-v14.7.pdf (guide + report) · MK-Plastics-Test-Checklist.pdf (3 test, tick karke)

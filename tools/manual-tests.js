@@ -53,8 +53,8 @@ const USERS={owner:['9800000001','1111','Owner'],vinod:['9800000020','3320','Vin
   await a.logout();
   await step({who:'Vinod',do:'<b>Logout</b> → <b>← Doosra number</b> → <b>9800000020</b> → PIN <b>3320</b> → <b>Shift Shuru</b>.',see:'Vinod ki screen, shift chalu.',
    run:async()=>{await login('vinod');await tap(/Shift Shuru/)},check:()=>S_(()=>!!(S.shift.M1&&S.shift.M1.start)),ok:v=>v==='true'});
-  await step({who:'Vinod',do:`<b>Entry Daalo</b> → task #1 · Raw material liya <b>${inKg}</b> kg · Achha maal <b>${outKg}</b> kg → <b>Save</b>.`,see:`Waste ${inKg-outKg} kg apne aap. Entry admin ke paas approval ke liye.`,
-   run:async()=>{await tap(/Entry Daalo/);await a.p.fill('#f-in',String(inKg));await a.p.fill('#f-out',String(outKg));await a.p.click('form[data-f=entry] button[type=submit]');await a.wait(200)},
+  await step({who:'Vinod',do:`<b>Entry Daalo</b> → task #1 · Raw material liya <b>${inKg}</b> kg · Achha maal <b>${outKg}</b> kg · Waste ka grade <b>1st</b> → <b>Save</b>.`,see:`Waste ${inKg-outKg} kg apne aap. Entry admin ke paas approval ke liye.`,
+   run:async()=>{await tap(/Entry Daalo/);await a.p.fill('#f-in',String(inKg));await a.p.fill('#f-out',String(outKg));await tap('1st');await a.p.click('form[data-f=entry] button[type=submit]');await a.wait(200)},
    check:()=>S_(()=>{const e=S.entries[S.entries.length-1];return e?e.status:''}),ok:v=>v==='pending'});
   await a.logout();
   await step({who:'Owner',do:'<b>Logout</b> → <b>← Doosra number</b> → owner login → menu <b>Approval</b> → Vinod ki entry par <b>Approve</b>.',see:`Moulded beads ${outKg} kg stock mein (${lineName}).`,
@@ -86,8 +86,8 @@ const USERS={owner:['9800000001','1111','Owner'],vinod:['9800000020','3320','Vin
    run:async()=>{await p.locator('#modal-root [data-a=orderTask]:visible').first().click();await wait(200);const v=await S_(()=>[document.getElementById('ctpk').value,document.getElementById('ctt').value].join());await tap('Task do');return v},
    check:()=>S_(()=>{const t=S.tasks.find(x=>x.kind==='coat');return t?`${t.pk} ${t.target} ${t.machine}`:''}),ok:v=>v==='10 100 P1'});
   await logout();
-  await step({who:'Salman',do:'<b>Logout</b> → <b>← Doosra number</b> → <b>9800000022</b> → PIN <b>3322</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b>. Work date <b>kal</b> (pehle se). Task #2 · Frames use hue <b>105</b> · Kitne packet bane <b>10</b>.',see:'Hisaab box: 105 × 6,000 = 6,30,000 moti · 10 × 60,000 = 6,00,000 · Reject = <b>25 bunch</b> → Waste. Task: Pehle 0 + aaj 105.',shot:true,
-   run:async()=>{await login('salman');await tap(/Shift Shuru/);await tap(/Entry Daalo/);await p.fill('#f-in','105');await p.fill('#f-pk','10');await wait(150)},
+  await step({who:'Salman',do:'<b>Logout</b> → <b>← Doosra number</b> → <b>9800000022</b> → PIN <b>3322</b> → <b>Shift Shuru</b> → <b>Entry Daalo</b>. Work date <b>kal</b> (pehle se). Task #2 · Frames use hue <b>105</b> · Kitne packet bane <b>10</b> · Maal ka grade <b>1st</b>.',see:'Hisaab box: 105 × 6,000 = 6,30,000 moti · 10 × 60,000 = 6,00,000 · Reject = <b>25 bunch</b> → Waste. Task: Pehle 0 + aaj 105.',shot:true,
+   run:async()=>{await login('salman');await tap(/Shift Shuru/);await tap(/Entry Daalo/);await p.fill('#f-in','105');await p.fill('#f-pk','10');await p.click('label:has(input[name=cgrade][value="1st"])');await wait(150)},
    check:()=>text('#rjx'),ok:v=>/25 bunch/.test(v)});
   await step({who:'Salman',do:'<b>Save karo</b>.',see:'Entry owner ke paas approval ke liye.',run:async()=>{await p.click('form[data-f=entry] button[type=submit]');await wait(200)},check:()=>S_(()=>{const e=S.entries[S.entries.length-1];return `${e.pkMode} ${e.out} ${e.reject}`}),ok:v=>v==='true 500 25'});
   await logout();
@@ -126,8 +126,8 @@ const USERS={owner:['9800000001','1111','Owner'],vinod:['9800000020','3320','Vin
    run:async()=>{await tap('Threaded maal aaya');await tap('Baad mein')},check:()=>S_(()=>{const x=S.jobs[0].receipts[0];return x?`${x.beadKg} ${qty('DHAGA','1×2','kg').toFixed(3)}`:''}),ok:v=>v==='37.572 2.172'});
   await step({who:'Owner',do:'Menu <b>Stock</b> → tab <b>Dhaga</b>. Phir upar <b>bell</b> (ghanti).',see:'Dhaga tab par badge; 1×2 card <b>2.172 kg · "kam hai"</b>. Bell mein (Stock group): "1×2 dhaga kam: 2.172 kg".',shot:'#app',
    run:async()=>{await nav('Stock');await tap(/^\s*Dhaga/)},check:async()=>(await text('#app .dhc.low'))+' | '+(await S_(()=>getAlerts().map(x=>x[2]).find(t=>/dhaga/.test(t))||'')),ok:v=>/2\.172 kg/.test(v)&&/1×2 dhaga kam: 2\.172 kg/.test(v)});
-  await step({who:'Owner',do:'Menu <b>Waste</b> → neeche dekho.',see:'"Semi waste" <b>2.800 kg</b> (2 kg moulding + 0.800 cut). "Pirai ka cut · grade ke hisaab se": Semi · 1st grade <b>0.800 kg</b>.',shot:'#app',
-   run:async()=>{await nav('Waste')},check:()=>text('#app'),ok:v=>/Pirai ka cut/.test(v)&&/0\.800 kg/.test(v)&&/2\.8 kg|2\.800 kg/.test(v)});
+  await step({who:'Owner',do:'Menu <b>Waste</b> → neeche dekho.',see:'"Semi waste" <b>2.800 kg</b>. Table "Grade ke hisaab se waste": Semi · <b>1st</b> · Moulding 2.000 · Cut 0.800 · Abhi <b>2.800 kg</b> · button <b>Use karo</b> (scrap becho / reuse / regrind).',shot:'#app',
+   run:async()=>{await nav('Waste')},check:()=>text('#app'),ok:v=>/Grade ke hisaab se waste/.test(v)&&/Semi\s*1st\s*2\.000 kg\s*0\.800 kg\s*–\s*2\.800 kg/.test(v)});
   await step({who:'Owner',do:'Menu <b>Karigar</b>.',see:'Tausif bhai ki line: Frame aaye <b>120</b> (600 bunch) · <b>1st · dhaga 2.828 kg · cut 0.800 kg</b> · baaki ~6.6 kg.',shot:'#app',
    run:async()=>{await nav('Karigar')},check:()=>text('#app .tw'),ok:v=>/1st · dhaga 2\.828 kg · cut 0\.800 kg/.test(v)});
   await step({who:'Owner',do:'Menu <b>Rate list</b> → neeche <b>Dhaga (gram / kg)</b> → line 3 "3MM Semi".',see:'Dhaga type ab <b>1×2</b> (return par "yaad rakho" se). Gram / kg 70, "confirm baaki" (Q3d).',

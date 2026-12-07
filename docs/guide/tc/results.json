@@ -1,5 +1,5 @@
 {
- "ts": 1795684394940,
+ "ts": 1796624731565,
  "cases": [
   {
    "id": "TC1",
@@ -186,8 +186,8 @@
      "pass": true,
      "sec": "Waste",
      "do": "Waste page.",
-     "expect": "\"Pirai ka cut · grade ke hisaab se\": Semi 1st 0.800 kg",
-     "actual": "Semi waste · 1st grade 0.800 kg",
+     "expect": "\"Grade ke hisaab se waste\": Semi 1st · moulding 2.000 + cut 0.800 = 2.800 kg",
+     "actual": "Semi 1st: 2.800 kg",
      "shot": "TC2-04-waste.jpg"
     },
     {
@@ -234,7 +234,7 @@
      "sec": "Turant bill",
      "do": "WhatsApp button.",
      "expect": "Message mein bill no., party, slip 224, gaadi, total",
-     "actual": "=*MK Plastics · Beads Bazaar* ⏎ Tax Invoice MK/26-27/0001 · 26/11/2026 ⏎ Shree Ganesh Garments, Surat ⏎ Order slip 224 · Bhiwandi → Surat ⏎ Gaadi: GJ05"
+     "actual": "=*MK Plastics · Beads Bazaar* ⏎ Tax Invoice MK/26-27/0001 · 7/12/2026 ⏎ Shree Ganesh Garments, Surat ⏎ Order slip 224 · Bhiwandi → Surat ⏎ Gaadi: GJ05 "
     },
     {
      "pass": true,
